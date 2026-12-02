@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "從 en-us 頁面跳轉至其他語言頁面",
+    "description": "從 en-us 頁面跳轉至其他語言頁面"
+  },
+  "appDesc": {
+    "message": "根據網址，在 en-us 頁面與其他語言頁面之間切換。",
+    "description": "根據網址，在 en-us 頁面與其他語言頁面之間切換。"
+  },
+  "defaultTitle": {
+    "message": "英文 <-> 其他語言頁面"
+  },
+  "popupTitle": {
+    "message": "從英文頁面跳轉至其他語言頁面"
+  },
+  "newTabLabel": {
+    "message": "在新分頁中開啟目標頁面"
+  },
+  "navigationTitle": {
+    "message": "目標頁面的開啟方式"
+  },
+  "save": {
+    "message": "儲存"
+  },
+  "optionSaved": {
+    "message": "設定已儲存。"
+  },
+  "optionsTitle": {
+    "message": "擴充功能選項"
+  },
+  "languageUnknown": {
+    "message": "網址中的語言未在選項中設定或無法識別。"
+  },
+  "openInCurrentTab": {
+    "message": "網址中的語言是 $langFrom$。正在跳轉至 $langTo$。",
+    "placeholders": {
+      "langFrom": {
+        "content": "$1",
+        "example": "en-us"
+      },
+      "langTo": {
+        "content": "$2",
+        "example": "ja-jp"
+      }
+    }
+  },
+  "localePairTitle": {
+    "message": "要切換的兩種語言（地區設定）"
+  },
+  "localePairDescription": {
+    "message": "您可以在所選兩種語言的頁面之間雙向切換。"
+  },
+  "localeFromLabel": {
+    "message": "語言（地區設定）1"
+  },
+  "tabUnavailable": {
+    "message": "無法取得目前分頁的網址。"
+  },
+  "tabReadFailed": {
+    "message": "無法讀取目前分頁，請再試一次。"
+  },
+  "invalidUrl": {
+    "message": "目前分頁的網址無效。"
+  },
+  "unsupportedProtocol": {
+    "message": "僅支援 HTTP 和 HTTPS 網頁。"
+  },
+  "invalidSettings": {
+    "message": "請在擴充功能選項中選擇兩個不同且支援的地區設定，然後儲存。"
+  },
+  "settingsLoadFailed": {
+    "message": "無法載入或移轉設定。請重新開啟此頁面後再試一次。"
+  },
+  "settingsSaveFailed": {
+    "message": "無法儲存設定，請再試一次。"
+  },
+  "navigationFailed": {
+    "message": "無法開啟目標頁面，請再試一次。"
+  },
+  "openedInNewTab": {
+    "message": "已在新分頁中開啟目標頁面。"
+  },
+  "savingOptions": {
+    "message": "正在儲存設定..."
+  },
+  "localeLabel": {
+    "message": "語言（地區設定）2"
+  }
+}

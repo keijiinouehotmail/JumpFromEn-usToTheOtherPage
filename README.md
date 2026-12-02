@@ -32,6 +32,11 @@ repository from this extension directory.
 - `src/popup.js` / `src/options.js`: Chrome API and UI integration.
 - `test/`: URL, migration, persistence failure, and UI integration regressions.
 
+The extension interface is localized in English (`en`), Spanish (`es`), Japanese
+(`ja`), Simplified Chinese (`zh_CN`), Traditional Chinese (`zh_TW`), Brazilian
+Portuguese (`pt_BR`), European Portuguese (`pt_PT`), and French (`fr`). These
+`_locales` identifiers are separate from the URL locales in `src/locales.js`.
+
 ### Conversion and settings behavior
 
 HTTP and HTTPS URLs support locale path segments (`/en-us/`, `/en/`, including
@@ -99,6 +104,8 @@ permissions and browser lifecycle behavior.
 
 ## Release history
 
+- v2.5.0 (prepared; not yet released)
+  - Added Simplified Chinese, Traditional Chinese, Brazilian Portuguese, European Portuguese, and French interface localizations.
 - v2.4.8
   - Fixed destination language settings not being applied; existing settings are migrated automatically.
   - Preserved unrelated URL casing, encoding, parameters, and fragments when switching languages.
