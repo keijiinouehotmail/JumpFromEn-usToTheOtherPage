@@ -66,7 +66,7 @@
     "message": "Apenas são suportadas páginas HTTP e HTTPS."
   },
   "invalidSettings": {
-    "message": "Escolha duas regiões suportadas e diferentes nas opções da extensão e guarde."
+    "message": "Escolha regiões suportadas nas opções. Os dois idiomas de alternância têm de ser diferentes."
   },
   "settingsLoadFailed": {
     "message": "Não foi possível carregar ou migrar as definições. Volte a abrir esta página e tente novamente."
@@ -85,5 +85,23 @@
   },
   "localeLabel": {
     "message": "Idioma (região) 2"
+  },
+  "fallbackLocaleLabel": {
+    "message": "Região alternativa"
+  },
+  "fallbackLocaleDescription": {
+    "message": "O idioma e a região a experimentar se a página de destino estiver indisponível. Nesse separador, clique com o botão direito no ícone da extensão e selecione «Reabrir na região alternativa». Isto não acontece automaticamente. Se falhar, surge um ! no ícone; coloque o cursor sobre ele para ver o motivo."
+  },
+  "jumpButton": {
+    "message": "Alternar idioma"
+  },
+  "fallbackButton": {
+    "message": "Reabrir na região alternativa"
+  },
+  "alreadyFallbackLocale": {
+    "message": "O URL já está na região alternativa."
+  },
+  "indistinguishableLocale": {
+    "message": "O URL especifica apenas um idioma, pelo que não é possível alterar a região."
   }
 }

@@ -11,9 +11,10 @@ function getPairs(localeFrom, localeTo) {
   ].filter(([source, destination]) => source !== destination);
 }
 
-export function convertUrl(input, { localeFrom, localeTo }) {
+export function convertUrl(input, { localeFrom, localeTo }, targetLocale) {
   if (!normalizeLocale(localeFrom) || !normalizeLocale(localeTo)
-      || localeFrom.toLowerCase() === localeTo.toLowerCase()) {
+      || localeFrom.toLowerCase() === localeTo.toLowerCase()
+      || (targetLocale !== undefined && !normalizeLocale(targetLocale))) {
     return { status: "invalid", reason: "settings" };
   }
   if (typeof input !== "string") {
@@ -38,7 +39,10 @@ export function convertUrl(input, { localeFrom, localeTo }) {
     return { status: "invalid", reason: "url" };
   }
   const [, origin, pathname, search = "", hash = ""] = parts;
-  const pairs = getPairs(localeFrom, localeTo);
+  const target = targetLocale === undefined ? undefined : normalizeLocale(targetLocale);
+  const pairs = getPairs(localeFrom, localeTo).map(([source, destination]) => [
+    source, target === undefined ? destination : source.includes("-") ? target : target.split("-")[0],
+  ]);
   const segments = pathname.split("/");
   for (const [source, destination] of pairs) {
     const index = segments.findIndex((segment) => segment.toLowerCase() === source.toLowerCase());
@@ -81,5 +85,8 @@ export function convertUrl(input, { localeFrom, localeTo }) {
 }
 
 function converted(url, langFrom, langTo) {
+  if (langFrom.toLowerCase() === langTo.toLowerCase()) {
+    return { status: "unsupported", reason: langFrom.includes("-") ? "same-locale" : "same-language" };
+  }
   return { status: "converted", url, langFrom, langTo };
 }

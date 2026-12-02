@@ -66,7 +66,7 @@
         "message": "Only HTTP and HTTPS pages are supported."
     },
     "invalidSettings": {
-        "message": "Choose two different supported locales in the extension options, then save."
+        "message": "Choose supported locales in the extension options. The two switch languages must be different."
     },
     "settingsLoadFailed": {
         "message": "Could not load or migrate settings. Please reopen this page and try again."
@@ -85,5 +85,23 @@
     },
     "localeLabel": {
         "message": "Language (locale) 2"
+    },
+    "fallbackLocaleLabel": {
+        "message": "Fallback locale"
+    },
+    "fallbackLocaleDescription": {
+        "message": "The language and region to try if the destination page is unavailable. On that tab, right-click the extension icon and select “Reopen in fallback locale”. This does not happen automatically. If it fails, a ! appears on the icon; hover over it for the reason."
+    },
+    "jumpButton": {
+        "message": "Switch language"
+    },
+    "fallbackButton": {
+        "message": "Reopen in fallback locale"
+    },
+    "alreadyFallbackLocale": {
+        "message": "The URL is already in the fallback locale."
+    },
+    "indistinguishableLocale": {
+        "message": "The URL specifies only a language, so its region cannot be changed."
     }
 }

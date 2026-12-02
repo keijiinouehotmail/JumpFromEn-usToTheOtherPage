@@ -66,7 +66,7 @@
         "message": "HTTP または HTTPS のページでのみ利用できます。"
     },
     "invalidSettings": {
-        "message": "拡張機能のオプションで、対応する異なる2つのロケールを選んで保存してください。"
+        "message": "オプションで対応するロケールを選んでください。切り替える2つの言語は異なる必要があります。"
     },
     "settingsLoadFailed": {
         "message": "設定の読み込みまたは移行に失敗しました。画面を開き直してお試しください。"
@@ -85,5 +85,23 @@
     },
     "localeLabel": {
         "message": "言語（ロケール）2"
+    },
+    "fallbackLocaleLabel": {
+        "message": "予備ロケール"
+    },
+    "fallbackLocaleDescription": {
+        "message": "ジャンプ先のページが見つからないときに試す言語・地域です。そのタブで拡張機能のアイコンを右クリックし、「予備ロケールで開き直す」を選んでください。自動では切り替わりません。失敗したときはアイコンに「!」が表示され、カーソルを合わせると理由を確認できます。"
+    },
+    "jumpButton": {
+        "message": "言語を切り替える"
+    },
+    "fallbackButton": {
+        "message": "予備ロケールで開き直す"
+    },
+    "alreadyFallbackLocale": {
+        "message": "URL は既に予備ロケールです。"
+    },
+    "indistinguishableLocale": {
+        "message": "URL には言語のみが指定されているため、地域を切り替えられません。"
     }
 }

@@ -19,12 +19,23 @@ export function normalizeLocale(value) {
 
 export function getDefaultSettings(uiLanguage) {
   const language = uiLanguage.toLowerCase();
+  const [base, ...subtags] = language.split("-");
+  const representative = new Map([
+    ["fr", "fr-fr"],
+    ["es", "es-es"],
+    ["pt", "pt-BR"],
+    ["zh", subtags.includes("hans") ? "zh-CN"
+      : subtags.includes("hant") || subtags.some((tag) => ["tw", "hk", "mo"].includes(tag))
+        ? "zh-tw" : "zh-CN"],
+  ]);
   const destination = normalizeLocale(language)
-    ?? LOCALES.find((locale) => locale.split("-")[0] === language.split("-")[0])
+    ?? representative.get(base)
+    ?? LOCALES.find((locale) => locale.split("-")[0] === base)
     ?? "ja-jp";
   return {
     newTab: false,
     localeFrom: "en-us",
     localeTo: destination === "en-us" ? "ja-jp" : destination,
+    fallbackLocale: "en-us",
   };
 }

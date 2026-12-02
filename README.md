@@ -7,8 +7,9 @@ This is a repository for source code of the Chrome extension "Jump from en-us to
 
 ## Development
 
-Requires Node.js 22.13 or later and Chrome 109 or later. No additional browser
-permissions are required. From this directory:
+Requires Node.js 22.13 or later and Chrome 109 or later. The extension uses
+`contextMenus` for the manual fallback, in addition to `activeTab` and `storage`.
+From this directory:
 
 ```powershell
 npm ci
@@ -29,6 +30,8 @@ repository from this extension directory.
 - `src/settings.js`: shared validation, persistence, and legacy setting migration.
 - `src/locales.js`: the single list of supported locales and shared defaults.
 - `src/i18n.js`: localized page titles, labels, and status messages.
+- `src/navigation.js`: shared normal and fallback navigation.
+- `src/background.js`: fallback context menu and error indicator.
 - `src/popup.js` / `src/options.js`: Chrome API and UI integration.
 - `test/`: URL, migration, persistence failure, and UI integration regressions.
 
@@ -54,21 +57,37 @@ their original spelling. Locale-like strings inside unrelated query values
 or fragments are not treated as paths. Missing pages are not checked over the
 network; URL conversion does not guarantee that the translated page exists.
 
-Settings use `newTab`, `localeFrom`, and `localeTo`. The old `locale` destination
-is migrated to `localeTo` before the old key is removed. An existing `localeTo`
+Settings use `newTab`, `localeFrom`, `localeTo`, and `fallbackLocale`. The fallback
+locale defaults to `en-us` and can match either language in the pair. The old
+`locale` destination is migrated to `localeTo` before the old key is removed. An existing `localeTo`
 takes precedence. Migration or persistence failures are reported, not shown as
 successful saves.
 
 Both pages share browser-language defaults: case-insensitive exact locale match,
-then language match, then Japanese. If the destination would equal the default
-source `en-us`, Japanese is used instead. Invalid stored settings are reported;
+then a representative locale for French, Spanish, Portuguese, or Chinese,
+then the first matching language, then Japanese. When there is no exact match,
+Chinese script subtags take precedence over region when choosing between
+Simplified and Traditional Chinese; without a script, Taiwan, Hong Kong, and
+Macao select Traditional Chinese.
+If the destination would equal the default source `en-us`, Japanese is used
+instead. Missing locale-pair settings are saved on first load, so later browser
+language changes do not change the pair. Existing settings take precedence.
+Invalid stored settings are reported;
 the options page allows replacing them with two different supported locales.
 Read failures disable saving to avoid accidentally overwriting unread settings.
 
-Both locale selectors use a monospaced, padded code column to align native
+All locale selectors use a monospaced, padded code column to align native
 language names, including locales with longer script and region codes.
 The options page labels them as language (locale) 1 and 2, with a heading and
-description explaining that switching works in both directions.
+description explaining that switching works in both directions, plus an
+explanation of how to use the fallback locale. Clicking the extension icon
+switches languages; right-clicking it offers a menu item to reopen the current
+tab in the fallback locale. Normal switching respects the new-tab setting;
+fallback always reopens the current tab. If fallback cannot run, a `!` appears
+on the icon; hover over it to see the reason. The URL must be readable as HTTP or HTTPS and
+contain one of the configured pair's locales. A language-only URL cannot
+distinguish regions of the same language. Browser error pages or redirects that
+hide or replace the original URL may therefore prevent fallback.
 The destination-opening and locale-pair settings are separate groups with
 equal-level headings. One Save button applies both groups. The save-success
 message clears after 1.5 seconds; saving and error messages remain visible.
@@ -81,16 +100,21 @@ saved values, and while saving. Reverting changes disables Save again.
    unpacked extension (or reload an already loaded copy).
 2. Select English and Spanish as the two languages in Options, save, reopen Options, and confirm the
    selection persists. Try identical locales and verify the validation message.
-   Open both locale lists and check that native language names align for short
+   Open the locale lists and check that native language names align for short
    codes (such as `en-us`) and long codes (such as `bs-cyrl-ba`).
    Confirm both settings groups have equal-level headings and the save-success
    message disappears after 1.5 seconds without shifting the layout.
    Check that Save is disabled initially and after saving, enabled by changes,
    and disabled again when changes are reverted.
-3. On a suitable HTTP/HTTPS page, verify forward and reverse path conversion,
-   `?x=1&hl=en`, and `_en.html?x=AbC#SectionA`. Confirm unrelated case is preserved.
-4. Repeat with the new-tab option on and off. Open the popup on
-   `chrome://extensions` and confirm it explains that the protocol is unsupported.
+3. On a suitable HTTP/HTTPS page, click the extension icon to
+   verify forward and reverse path conversion, `?x=1&hl=en`, and
+   `_en.html?x=AbC#SectionA`. Confirm unrelated case is preserved.
+4. Repeat with the new-tab option on and off. Select a fallback locale in
+   Options, right-click the extension icon on the destination page, and verify
+   that the fallback menu item opens it in the current tab. On an unsupported
+   page, select the fallback menu item and check the icon's error badge and tooltip.
+   Open the popup on `chrome://extensions` and confirm it reports the unavailable URL
+   or unsupported protocol.
 5. To test migration, run the following in the extension options page DevTools,
    reload Options, and confirm Spanish is selected and `localeTo` was persisted:
 
@@ -104,6 +128,13 @@ permissions and browser lifecycle behavior.
 
 ## Release history
 
+- v2.5.3 (prepared; not yet released)
+  - Restore one-click switching and move the fallback action to the extension's context menu.
+  - Explain the fallback locale in Options.
+- v2.5.2 (prepared; not yet released)
+  - Add manual locale switching and a configurable fallback locale without page-existence checks.
+- v2.5.1 (prepared; not yet released)
+  - Persist the initially inferred locale pair and improve representative locale selection.
 - v2.5.0 (prepared; not yet released)
   - Added Simplified Chinese, Traditional Chinese, Brazilian Portuguese, European Portuguese, and French interface localizations.
 - v2.4.8

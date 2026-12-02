@@ -66,7 +66,7 @@
     "message": "Seules les pages HTTP et HTTPS sont prises en charge."
   },
   "invalidSettings": {
-    "message": "Choisissez deux paramètres régionaux différents et compatibles dans les options, puis enregistrez."
+    "message": "Choisissez des paramètres régionaux compatibles dans les options. Les deux langues à permuter doivent être différentes."
   },
   "settingsLoadFailed": {
     "message": "Impossible de charger ou de migrer les paramètres. Rouvrez cette page et réessayez."
@@ -85,5 +85,23 @@
   },
   "localeLabel": {
     "message": "Langue (paramètres régionaux) 2"
+  },
+  "fallbackLocaleLabel": {
+    "message": "Paramètres régionaux de secours"
+  },
+  "fallbackLocaleDescription": {
+    "message": "La langue et la région à essayer si la page de destination est indisponible. Dans cet onglet, faites un clic droit sur l’icône de l’extension et sélectionnez « Rouvrir avec les paramètres régionaux de secours ». Ce changement n’est pas automatique. En cas d’échec, un ! apparaît sur l’icône ; survolez-la pour en voir la raison."
+  },
+  "jumpButton": {
+    "message": "Changer de langue"
+  },
+  "fallbackButton": {
+    "message": "Rouvrir avec les paramètres régionaux de secours"
+  },
+  "alreadyFallbackLocale": {
+    "message": "L'URL utilise déjà les paramètres régionaux de secours."
+  },
+  "indistinguishableLocale": {
+    "message": "L'URL indique uniquement une langue ; la région ne peut donc pas être changée."
   }
 }

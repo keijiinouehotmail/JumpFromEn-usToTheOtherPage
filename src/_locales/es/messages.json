@@ -66,7 +66,7 @@
         "message": "Solo se admiten páginas HTTP y HTTPS."
     },
     "invalidSettings": {
-        "message": "Seleccione dos configuraciones regionales compatibles y diferentes en las opciones y guarde."
+        "message": "Seleccione configuraciones regionales compatibles en las opciones. Los dos idiomas de cambio deben ser diferentes."
     },
     "settingsLoadFailed": {
         "message": "No se pudo cargar o migrar la configuración. Vuelva a abrir esta página e inténtelo de nuevo."
@@ -85,5 +85,23 @@
     },
     "localeLabel": {
         "message": "Idioma (configuración regional) 2"
+    },
+    "fallbackLocaleLabel": {
+        "message": "Configuración regional alternativa"
+    },
+    "fallbackLocaleDescription": {
+        "message": "El idioma y la región que se probarán si la página de destino no está disponible. En esa pestaña, haga clic derecho en el icono de la extensión y seleccione «Volver a abrir con la configuración regional alternativa». El cambio no es automático. Si falla, aparece un ! en el icono; sitúe el cursor sobre él para ver el motivo."
+    },
+    "jumpButton": {
+        "message": "Cambiar de idioma"
+    },
+    "fallbackButton": {
+        "message": "Volver a abrir con la configuración regional alternativa"
+    },
+    "alreadyFallbackLocale": {
+        "message": "La URL ya usa la configuración regional alternativa."
+    },
+    "indistinguishableLocale": {
+        "message": "La URL solo especifica un idioma, por lo que no se puede cambiar la región."
     }
 }

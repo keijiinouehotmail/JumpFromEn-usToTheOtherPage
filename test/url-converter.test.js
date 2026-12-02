@@ -60,6 +60,32 @@ test("regional differences take precedence over shared language", () => {
   });
 });
 
+test("fallback converts either configured source to a chosen supported locale", () => {
+  const pair = { localeFrom: "en-us", localeTo: "pt-pt" };
+  for (const [input, expected] of [
+    ["/pt-pt/Guide?x=AbC#A", "/pt-BR/Guide?x=AbC#A"],
+    ["/en-us/Guide", "/pt-BR/Guide"],
+    ["/Docs?hl=pt-PT&x=1", "/Docs?hl=pt-BR&x=1"],
+    ["/Guide_pt.html", "/Guide_en.html"],
+  ]) {
+    const target = input.includes("_pt.html") ? "en-us" : "pt-BR";
+    assert.equal(convertUrl(`https://example.com${input}`, pair, target).url,
+      `https://example.com${expected}`);
+  }
+});
+
+test("fallback reports identical and indistinguishable destinations", () => {
+  const pair = { localeFrom: "en-us", localeTo: "pt-pt" };
+  assert.deepEqual(convertUrl("https://example.com/en-us/Guide", pair, "en-us"),
+    { status: "unsupported", reason: "same-locale" });
+  assert.deepEqual(convertUrl("https://example.com/pt/Guide", pair, "pt-BR"),
+    { status: "unsupported", reason: "same-language" });
+  assert.deepEqual(convertUrl("https://example.com/other/Guide", pair, "pt-BR"),
+    { status: "unsupported", reason: "no-match" });
+  assert.deepEqual(convertUrl("https://example.com/pt-pt/Guide", pair, "invalid"),
+    { status: "invalid", reason: "settings" });
+});
+
 test("preserves authority and empty query/fragment delimiters", () => {
   assert.equal(convertUrl("https://User:Pass@Example.com:443/en-us?#", settings).url,
     "https://User:Pass@Example.com:443/ja-jp?#");
