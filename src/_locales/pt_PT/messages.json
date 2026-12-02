@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "Ir da página en-us para outra página",
+    "description": "Ir da página en-us para outra página"
+  },
+  "appDesc": {
+    "message": "Alterne da página en-us para outra página com base no URL.",
+    "description": "Alterne da página en-us para outra página com base no URL."
+  },
+  "defaultTitle": {
+    "message": "Inglês <-> outras páginas"
+  },
+  "popupTitle": {
+    "message": "Alternar da página em inglês para outra página"
+  },
+  "newTabLabel": {
+    "message": "Abrir a página de destino num novo separador"
+  },
+  "navigationTitle": {
+    "message": "Como abrir a página de destino"
+  },
+  "save": {
+    "message": "Guardar"
+  },
+  "optionSaved": {
+    "message": "Opções guardadas."
+  },
+  "optionsTitle": {
+    "message": "Opções da extensão"
+  },
+  "languageUnknown": {
+    "message": "O idioma do URL não está especificado nas opções ou é desconhecido."
+  },
+  "openInCurrentTab": {
+    "message": "O idioma do URL é $langFrom$. A mudar para $langTo$.",
+    "placeholders": {
+      "langFrom": {
+        "content": "$1",
+        "example": "en-us"
+      },
+      "langTo": {
+        "content": "$2",
+        "example": "ja-jp"
+      }
+    }
+  },
+  "localePairTitle": {
+    "message": "Dois idiomas (regiões) para alternar"
+  },
+  "localePairDescription": {
+    "message": "Pode alternar entre páginas nos dois idiomas selecionados, em ambas as direções."
+  },
+  "localeFromLabel": {
+    "message": "Idioma (região) 1"
+  },
+  "tabUnavailable": {
+    "message": "O URL do separador atual não está disponível."
+  },
+  "tabReadFailed": {
+    "message": "Não foi possível ler o separador atual. Tente novamente."
+  },
+  "invalidUrl": {
+    "message": "O separador atual não tem um URL válido."
+  },
+  "unsupportedProtocol": {
+    "message": "Apenas são suportadas páginas HTTP e HTTPS."
+  },
+  "invalidSettings": {
+    "message": "Escolha duas regiões suportadas e diferentes nas opções da extensão e guarde."
+  },
+  "settingsLoadFailed": {
+    "message": "Não foi possível carregar ou migrar as definições. Volte a abrir esta página e tente novamente."
+  },
+  "settingsSaveFailed": {
+    "message": "Não foi possível guardar as definições. Tente novamente."
+  },
+  "navigationFailed": {
+    "message": "Não foi possível abrir a página de destino. Tente novamente."
+  },
+  "openedInNewTab": {
+    "message": "A página de destino foi aberta num novo separador."
+  },
+  "savingOptions": {
+    "message": "A guardar as definições..."
+  },
+  "localeLabel": {
+    "message": "Idioma (região) 2"
+  }
+}

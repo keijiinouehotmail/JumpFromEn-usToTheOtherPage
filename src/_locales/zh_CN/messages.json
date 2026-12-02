@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "从 en-us 页面跳转到其他语言页面",
+    "description": "从 en-us 页面跳转到其他语言页面"
+  },
+  "appDesc": {
+    "message": "根据网址，在 en-us 页面与其他语言页面之间切换。",
+    "description": "根据网址，在 en-us 页面与其他语言页面之间切换。"
+  },
+  "defaultTitle": {
+    "message": "英语 <-> 其他语言页面"
+  },
+  "popupTitle": {
+    "message": "从英语页面跳转到其他语言页面"
+  },
+  "newTabLabel": {
+    "message": "在新标签页中打开目标页面"
+  },
+  "navigationTitle": {
+    "message": "目标页面的打开方式"
+  },
+  "save": {
+    "message": "保存"
+  },
+  "optionSaved": {
+    "message": "设置已保存。"
+  },
+  "optionsTitle": {
+    "message": "扩展程序选项"
+  },
+  "languageUnknown": {
+    "message": "网址中的语言未在选项中设置或无法识别。"
+  },
+  "openInCurrentTab": {
+    "message": "网址中的语言为 $langFrom$。正在跳转到 $langTo$。",
+    "placeholders": {
+      "langFrom": {
+        "content": "$1",
+        "example": "en-us"
+      },
+      "langTo": {
+        "content": "$2",
+        "example": "ja-jp"
+      }
+    }
+  },
+  "localePairTitle": {
+    "message": "要切换的两种语言（区域设置）"
+  },
+  "localePairDescription": {
+    "message": "可以在所选两种语言的页面之间双向切换。"
+  },
+  "localeFromLabel": {
+    "message": "语言（区域设置）1"
+  },
+  "tabUnavailable": {
+    "message": "无法获取当前标签页的网址。"
+  },
+  "tabReadFailed": {
+    "message": "无法读取当前标签页，请重试。"
+  },
+  "invalidUrl": {
+    "message": "当前标签页的网址无效。"
+  },
+  "unsupportedProtocol": {
+    "message": "仅支持 HTTP 和 HTTPS 页面。"
+  },
+  "invalidSettings": {
+    "message": "请在扩展程序选项中选择两个不同的受支持区域设置，然后保存。"
+  },
+  "settingsLoadFailed": {
+    "message": "无法加载或迁移设置。请重新打开此页面后重试。"
+  },
+  "settingsSaveFailed": {
+    "message": "无法保存设置，请重试。"
+  },
+  "navigationFailed": {
+    "message": "无法打开目标页面，请重试。"
+  },
+  "openedInNewTab": {
+    "message": "已在新标签页中打开目标页面。"
+  },
+  "savingOptions": {
+    "message": "正在保存设置..."
+  },
+  "localeLabel": {
+    "message": "语言（区域设置）2"
+  }
+}

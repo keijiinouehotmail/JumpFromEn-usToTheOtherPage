@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "Passer d'une page en-us à une autre page",
+    "description": "Passer d'une page en-us à une autre page"
+  },
+  "appDesc": {
+    "message": "Passez d’une page en-us à une autre langue en fonction de l’URL.",
+    "description": "Passez d’une page en-us à une autre langue en fonction de l’URL."
+  },
+  "defaultTitle": {
+    "message": "Anglais <-> autre langue"
+  },
+  "popupTitle": {
+    "message": "Passer de l'anglais à une autre langue"
+  },
+  "newTabLabel": {
+    "message": "Ouvrir la page de destination dans un nouvel onglet"
+  },
+  "navigationTitle": {
+    "message": "Ouverture de la page de destination"
+  },
+  "save": {
+    "message": "Enregistrer"
+  },
+  "optionSaved": {
+    "message": "Options enregistrées."
+  },
+  "optionsTitle": {
+    "message": "Options de l'extension"
+  },
+  "languageUnknown": {
+    "message": "La langue de l’URL n’est pas définie dans les options ou est inconnue."
+  },
+  "openInCurrentTab": {
+    "message": "La langue de l’URL est $langFrom$. Passage à $langTo$.",
+    "placeholders": {
+      "langFrom": {
+        "content": "$1",
+        "example": "en-us"
+      },
+      "langTo": {
+        "content": "$2",
+        "example": "ja-jp"
+      }
+    }
+  },
+  "localePairTitle": {
+    "message": "Deux langues (paramètres régionaux) à permuter"
+  },
+  "localePairDescription": {
+    "message": "Vous pouvez passer dans les deux sens d’une page à l’autre dans les langues sélectionnées."
+  },
+  "localeFromLabel": {
+    "message": "Langue (paramètres régionaux) 1"
+  },
+  "tabUnavailable": {
+    "message": "L’URL de l’onglet actuel n’est pas disponible."
+  },
+  "tabReadFailed": {
+    "message": "Impossible de lire l’onglet actuel. Réessayez."
+  },
+  "invalidUrl": {
+    "message": "L’onglet actuel ne contient pas d’URL valide."
+  },
+  "unsupportedProtocol": {
+    "message": "Seules les pages HTTP et HTTPS sont prises en charge."
+  },
+  "invalidSettings": {
+    "message": "Choisissez deux paramètres régionaux différents et compatibles dans les options, puis enregistrez."
+  },
+  "settingsLoadFailed": {
+    "message": "Impossible de charger ou de migrer les paramètres. Rouvrez cette page et réessayez."
+  },
+  "settingsSaveFailed": {
+    "message": "Impossible d’enregistrer les paramètres. Réessayez."
+  },
+  "navigationFailed": {
+    "message": "Impossible d’ouvrir la page de destination. Réessayez."
+  },
+  "openedInNewTab": {
+    "message": "La page de destination a été ouverte dans un nouvel onglet."
+  },
+  "savingOptions": {
+    "message": "Enregistrement des paramètres..."
+  },
+  "localeLabel": {
+    "message": "Langue (paramètres régionaux) 2"
+  }
+}

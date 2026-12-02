@@ -1,0 +1,89 @@
+{
+  "appName": {
+    "message": "Ir da página en-us para outra página",
+    "description": "Ir da página en-us para outra página"
+  },
+  "appDesc": {
+    "message": "Alterne da página en-us para outra página com base na URL.",
+    "description": "Alterne da página en-us para outra página com base na URL."
+  },
+  "defaultTitle": {
+    "message": "Inglês <-> outra página"
+  },
+  "popupTitle": {
+    "message": "Alternar da página em inglês para outra página"
+  },
+  "newTabLabel": {
+    "message": "Abrir a página de destino em uma nova guia"
+  },
+  "navigationTitle": {
+    "message": "Como abrir a página de destino"
+  },
+  "save": {
+    "message": "Salvar"
+  },
+  "optionSaved": {
+    "message": "Opções salvas."
+  },
+  "optionsTitle": {
+    "message": "Opções da extensão"
+  },
+  "languageUnknown": {
+    "message": "O idioma da URL não está definido nas opções ou é desconhecido."
+  },
+  "openInCurrentTab": {
+    "message": "O idioma da URL é $langFrom$. Indo para $langTo$.",
+    "placeholders": {
+      "langFrom": {
+        "content": "$1",
+        "example": "en-us"
+      },
+      "langTo": {
+        "content": "$2",
+        "example": "ja-jp"
+      }
+    }
+  },
+  "localePairTitle": {
+    "message": "Dois idiomas (localidades) para alternar"
+  },
+  "localePairDescription": {
+    "message": "Você pode alternar entre páginas nos dois idiomas selecionados, em ambas as direções."
+  },
+  "localeFromLabel": {
+    "message": "Idioma (localidade) 1"
+  },
+  "tabUnavailable": {
+    "message": "A URL da guia atual não está disponível."
+  },
+  "tabReadFailed": {
+    "message": "Não foi possível ler a guia atual. Tente novamente."
+  },
+  "invalidUrl": {
+    "message": "A guia atual não tem uma URL válida."
+  },
+  "unsupportedProtocol": {
+    "message": "Somente páginas HTTP e HTTPS são compatíveis."
+  },
+  "invalidSettings": {
+    "message": "Escolha duas localidades compatíveis e diferentes nas opções da extensão e salve."
+  },
+  "settingsLoadFailed": {
+    "message": "Não foi possível carregar ou migrar as configurações. Reabra esta página e tente novamente."
+  },
+  "settingsSaveFailed": {
+    "message": "Não foi possível salvar as configurações. Tente novamente."
+  },
+  "navigationFailed": {
+    "message": "Não foi possível abrir a página de destino. Tente novamente."
+  },
+  "openedInNewTab": {
+    "message": "A página de destino foi aberta em uma nova guia."
+  },
+  "savingOptions": {
+    "message": "Salvando as configurações..."
+  },
+  "localeLabel": {
+    "message": "Idioma (localidade) 2"
+  }
+}
