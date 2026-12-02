@@ -10,6 +10,8 @@ function setup(t, stored = {}) {
   const errors = [];
   const data = { ...stored };
   const calls = [];
+  const actionCalls = [];
+  const menuCalls = [];
   const element = (id) => {
     if (!elements.has(id)) {
       elements.set(id, {
@@ -28,6 +30,16 @@ function setup(t, stored = {}) {
   };
   const chrome = {
     i18n: { getUILanguage: () => "ja", getMessage: (key) => key },
+    runtime: { onInstalled: { addListener(callback) { listeners.set("installed", callback); } } },
+    contextMenus: {
+      removeAll(callback) { menuCalls.push({ type: "removeAll" }); callback(); },
+      create(properties, callback) { menuCalls.push({ type: "create", ...properties }); callback(); },
+      onClicked: { addListener(callback) { listeners.set("menu:click", callback); } },
+    },
+    action: {
+      async setTitle(details) { actionCalls.push({ type: "title", ...details }); },
+      async setBadgeText(details) { actionCalls.push({ type: "badge", ...details }); },
+    },
     storage: { sync: {
       async get() { return { ...data }; },
       async set(value) { Object.assign(data, value); },
@@ -60,7 +72,7 @@ function setup(t, stored = {}) {
       }
     }
   });
-  return { element, listeners, errors, data, calls, chrome };
+  return { element, listeners, errors, data, calls, actionCalls, menuCalls, chrome };
 }
 
 let importId = 0;
@@ -129,6 +141,111 @@ test("popup reports invalid settings without navigation", async (t) => {
   assert.deepEqual(env.calls, []);
 });
 
+test("initial pair persistence failures prevent navigation and options saving", async (t) => {
+  const env = setup(t);
+  env.chrome.storage.sync.set = async () => { throw new Error("write failed"); };
+  await openPage("popup", env);
+  assert.equal(env.element("status").textContent, "settingsLoadFailed");
+  assert.deepEqual(env.calls, []);
+  await openPage("options", env);
+  assert.equal(env.element("status").textContent, "settingsLoadFailed");
+  assert.equal(env.element("save").disabled, true);
+});
+
+test("the popup persists the initial pair for options after a browser language change", async (t) => {
+  const env = setup(t);
+  env.chrome.i18n.getUILanguage = () => "pt-BR";
+  await openPage("popup", env);
+  assert.equal(env.calls[0].url, "https://example.com/pt-BR/API?Token=AbC");
+  env.chrome.i18n.getUILanguage = () => "fr-FR";
+  await openPage("options", env);
+  assert.equal(env.element("localeSelect").value, "pt-BR");
+});
+
+test("fallback manually reopens the current destination tab even when new-tab mode is enabled", async (t) => {
+  const env = setup(t, {
+    newTab: true, localeFrom: "en-us", localeTo: "pt-pt", fallbackLocale: "pt-BR",
+  });
+  await openPage("popup", env);
+  assert.deepEqual(env.calls, [{
+    type: "create", url: "https://example.com/pt-pt/API?Token=AbC",
+  }]);
+
+  await import(`../src/background.js?test=${importId++}`);
+  env.listeners.get("installed")();
+  assert.deepEqual(env.menuCalls, [
+    { type: "removeAll" },
+    { type: "create", id: "fallbackLocale", title: "fallbackButton", contexts: ["action"] },
+  ]);
+  await env.listeners.get("menu:click")(
+    { menuItemId: "fallbackLocale" }, { id: 99, url: "https://example.com/pt-pt/API?Token=AbC" },
+  );
+  assert.deepEqual(env.calls[1], {
+    type: "update", id: 99, url: "https://example.com/pt-BR/API?Token=AbC",
+  });
+  assert.deepEqual(env.actionCalls, [
+    { type: "title", tabId: 99, title: "defaultTitle" },
+    { type: "badge", tabId: 99, text: "" },
+  ]);
+});
+
+test("fallback reports a no-op and ambiguous language-only URL", async (t) => {
+  const env = setup(t, {
+    localeFrom: "en-us", localeTo: "pt-pt", fallbackLocale: "pt-BR",
+  });
+  await import(`../src/background.js?test=${importId++}`);
+  await env.listeners.get("menu:click")(
+    { menuItemId: "fallbackLocale" }, { id: 42, url: "https://example.com/pt/API" },
+  );
+  assert.deepEqual(env.actionCalls.slice(-2), [
+    { type: "title", tabId: 42, title: "indistinguishableLocale" },
+    { type: "badge", tabId: 42, text: "!" },
+  ]);
+  env.data.fallbackLocale = "pt-pt";
+  await env.listeners.get("menu:click")(
+    { menuItemId: "fallbackLocale" }, { id: 42, url: "https://example.com/pt-pt/API" },
+  );
+  assert.deepEqual(env.actionCalls.slice(-2), [
+    { type: "title", tabId: 42, title: "alreadyFallbackLocale" },
+    { type: "badge", tabId: 42, text: "!" },
+  ]);
+  assert.deepEqual(env.calls, []);
+});
+
+test("fallback reports settings and navigation failures on the originating tab", async (t) => {
+  const env = setup(t, {
+    localeFrom: "en-us", localeTo: "pt-pt", fallbackLocale: "pt-BR",
+  });
+  await import(`../src/background.js?test=${importId++}`);
+  const click = () => env.listeners.get("menu:click")(
+    { menuItemId: "fallbackLocale" }, { id: 42, url: "https://example.com/pt-pt/API" },
+  );
+  const get = env.chrome.storage.sync.get;
+  env.chrome.storage.sync.get = async () => { throw new Error("read failed"); };
+  await click();
+  assert.deepEqual(env.actionCalls.slice(-2), [
+    { type: "title", tabId: 42, title: "settingsLoadFailed" },
+    { type: "badge", tabId: 42, text: "!" },
+  ]);
+  env.chrome.storage.sync.get = get;
+  env.chrome.tabs.update = async () => { throw new Error("navigation failed"); };
+  await click();
+  assert.deepEqual(env.actionCalls.slice(-2), [
+    { type: "title", tabId: 42, title: "navigationFailed" },
+    { type: "badge", tabId: 42, text: "!" },
+  ]);
+  assert.equal(env.errors.length, 2);
+});
+
+test("fallback menu registration reports Chrome API errors", async (t) => {
+  const env = setup(t);
+  env.chrome.runtime.lastError = { message: "menu registration failed" };
+  await import(`../src/background.js?test=${importId++}`);
+  env.listeners.get("installed")();
+  assert.deepEqual(env.menuCalls, [{ type: "removeAll" }]);
+  assert.deepEqual(env.errors, ["menu registration failed"]);
+});
+
 test("options restore migrated selections and save the canonical destination", async (t) => {
   const env = setup(t, { newTab: true, locale: "es-es" });
   await openPage("options", env);
@@ -136,11 +253,15 @@ test("options restore migrated selections and save the canonical destination", a
   assert.equal(env.element("newTabInput").checked, true);
   assert.equal(env.element("localeSelect").options.length, LOCALES.length);
   env.element("localeSelect").value = "pt-BR";
+  env.element("fallbackLocaleSelect").value = "fr-CA";
   await env.listeners.get("optionsForm:submit")({ preventDefault() {} });
   assert.equal(env.data.localeTo, "pt-BR");
+  assert.equal(env.data.fallbackLocale, "fr-CA");
   assert.equal(env.data.locale, undefined);
   assert.equal(env.element("status").textContent, "optionSaved");
   assert.equal(env.element("save").disabled, true);
+  await openPage("options", env);
+  assert.equal(env.element("fallbackLocaleSelect").value, "fr-CA");
 });
 
 test("options enable saving only for differences from the last saved settings", async (t) => {
@@ -156,6 +277,7 @@ test("options enable saving only for differences from the last saved settings", 
     ["newTabInput", "checked", true],
     ["localeFromSelect", "value", "es-es"],
     ["localeSelect", "value", "pt-BR"],
+    ["fallbackLocaleSelect", "value", "fr-CA"],
   ]) {
     const original = env.element(id)[property];
     env.element(id)[property] = changed;
@@ -175,11 +297,11 @@ test("options enable saving only for differences from the last saved settings", 
   assert.equal(env.element("save").disabled, false);
 });
 
-test("both locale lists align native names without changing locale values", async (t) => {
+test("locale lists align native names without changing locale values", async (t) => {
   const env = setup(t);
   await openPage("options", env);
   const codeWidth = Math.max(...LOCALES.map((locale) => locale.length));
-  for (const id of ["localeFromSelect", "localeSelect"]) {
+  for (const id of ["localeFromSelect", "localeSelect", "fallbackLocaleSelect"]) {
     const options = env.element(id).options;
     assert.deepEqual(options.map((option) => option.value), LOCALES);
     for (const option of options) {

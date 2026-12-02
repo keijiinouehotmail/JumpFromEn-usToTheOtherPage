@@ -66,7 +66,7 @@
     "message": "僅支援 HTTP 和 HTTPS 網頁。"
   },
   "invalidSettings": {
-    "message": "請在擴充功能選項中選擇兩個不同且支援的地區設定，然後儲存。"
+    "message": "請在選項中選擇支援的地區設定。要切換的兩種語言必須不同。"
   },
   "settingsLoadFailed": {
     "message": "無法載入或移轉設定。請重新開啟此頁面後再試一次。"
@@ -85,5 +85,23 @@
   },
   "localeLabel": {
     "message": "語言（地區設定）2"
+  },
+  "fallbackLocaleLabel": {
+    "message": "備用地區設定"
+  },
+  "fallbackLocaleDescription": {
+    "message": "目標頁面無法使用時可嘗試的語言和地區。在該分頁以滑鼠右鍵點擊擴充功能圖示，選擇「使用備用地區設定重新開啟」。此操作不會自動執行。如果失敗，圖示上會顯示 !；將滑鼠移至圖示上即可查看原因。"
+  },
+  "jumpButton": {
+    "message": "切換語言"
+  },
+  "fallbackButton": {
+    "message": "使用備用地區設定重新開啟"
+  },
+  "alreadyFallbackLocale": {
+    "message": "網址已使用備用地區設定。"
+  },
+  "indistinguishableLocale": {
+    "message": "網址僅指定語言，因此無法切換地區。"
   }
 }

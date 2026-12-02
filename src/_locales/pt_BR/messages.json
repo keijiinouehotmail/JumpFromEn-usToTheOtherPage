@@ -66,7 +66,7 @@
     "message": "Somente páginas HTTP e HTTPS são compatíveis."
   },
   "invalidSettings": {
-    "message": "Escolha duas localidades compatíveis e diferentes nas opções da extensão e salve."
+    "message": "Escolha localidades compatíveis nas opções. Os dois idiomas de alternância devem ser diferentes."
   },
   "settingsLoadFailed": {
     "message": "Não foi possível carregar ou migrar as configurações. Reabra esta página e tente novamente."
@@ -85,5 +85,23 @@
   },
   "localeLabel": {
     "message": "Idioma (localidade) 2"
+  },
+  "fallbackLocaleLabel": {
+    "message": "Localidade alternativa"
+  },
+  "fallbackLocaleDescription": {
+    "message": "O idioma e a região a testar se a página de destino estiver indisponível. Nessa guia, clique com o botão direito no ícone da extensão e selecione “Reabrir na localidade alternativa”. Isso não acontece automaticamente. Se falhar, um ! aparece no ícone; passe o cursor sobre ele para ver o motivo."
+  },
+  "jumpButton": {
+    "message": "Alternar idioma"
+  },
+  "fallbackButton": {
+    "message": "Reabrir na localidade alternativa"
+  },
+  "alreadyFallbackLocale": {
+    "message": "A URL já está na localidade alternativa."
+  },
+  "indistinguishableLocale": {
+    "message": "A URL especifica apenas um idioma, por isso não é possível mudar a região."
   }
 }

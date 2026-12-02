@@ -12,6 +12,7 @@ function readSettings() {
     newTab: document.getElementById("newTabInput").checked,
     localeFrom: document.getElementById("localeFromSelect").value,
     localeTo: document.getElementById("localeSelect").value,
+    fallbackLocale: document.getElementById("fallbackLocaleSelect").value,
   };
 }
 
@@ -20,13 +21,15 @@ function updateSaveButton() {
   document.getElementById("save").disabled = !canSave || saving
     || (settings.newTab === savedSettings.newTab
       && settings.localeFrom === savedSettings.localeFrom
-      && settings.localeTo === savedSettings.localeTo);
+      && settings.localeTo === savedSettings.localeTo
+      && settings.fallbackLocale === savedSettings.fallbackLocale);
 }
 
 function applySettings(settings) {
   document.getElementById("newTabInput").checked = settings.newTab;
   document.getElementById("localeFromSelect").value = settings.localeFrom;
   document.getElementById("localeSelect").value = settings.localeTo;
+  document.getElementById("fallbackLocaleSelect").value = settings.fallbackLocale;
 }
 
 async function saveOptions(event) {
@@ -60,6 +63,7 @@ export async function initializeOptions() {
   localizePage("optionsTitle");
   const fromSelect = document.getElementById("localeFromSelect");
   const toSelect = document.getElementById("localeSelect");
+  const fallbackSelect = document.getElementById("fallbackLocaleSelect");
   const codeWidth = Math.max(...LOCALES.map((locale) => locale.length));
   for (const locale of LOCALES) {
     const name = new Intl.DisplayNames([locale], { type: "language" }).of(locale);
@@ -67,6 +71,7 @@ export async function initializeOptions() {
     const label = `${locale.padEnd(codeWidth, "\u00a0")} — \u2068${name}\u2069`;
     fromSelect.add(new Option(label, locale));
     toSelect.add(new Option(label, locale));
+    fallbackSelect.add(new Option(label, locale));
   }
   applySettings(getDefaultSettings(chrome.i18n.getUILanguage()));
   savedSettings = readSettings();

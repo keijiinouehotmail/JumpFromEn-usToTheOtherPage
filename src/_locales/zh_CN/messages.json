@@ -66,7 +66,7 @@
     "message": "仅支持 HTTP 和 HTTPS 页面。"
   },
   "invalidSettings": {
-    "message": "请在扩展程序选项中选择两个不同的受支持区域设置，然后保存。"
+    "message": "请在选项中选择受支持的区域设置。要切换的两种语言必须不同。"
   },
   "settingsLoadFailed": {
     "message": "无法加载或迁移设置。请重新打开此页面后重试。"
@@ -85,5 +85,23 @@
   },
   "localeLabel": {
     "message": "语言（区域设置）2"
+  },
+  "fallbackLocaleLabel": {
+    "message": "备用区域设置"
+  },
+  "fallbackLocaleDescription": {
+    "message": "目标页面不可用时可尝试的语言和地区。在该标签页中右键点击扩展程序图标，选择“使用备用区域设置重新打开”。此操作不会自动执行。如果失败，图标上会显示 !；将鼠标悬停在图标上可查看原因。"
+  },
+  "jumpButton": {
+    "message": "切换语言"
+  },
+  "fallbackButton": {
+    "message": "使用备用区域设置重新打开"
+  },
+  "alreadyFallbackLocale": {
+    "message": "该网址已使用备用区域设置。"
+  },
+  "indistinguishableLocale": {
+    "message": "该网址只指定了语言，因此无法切换地区。"
   }
 }
