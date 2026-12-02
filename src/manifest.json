@@ -1,8 +1,9 @@
-﻿{
+{
     "name": "__MSG_appName__",
     "short_name": "en-us to the other page",
-    "version": "2.4.7",
+    "version": "2.4.8",
     "manifest_version": 3,
+    "minimum_chrome_version": "109",
     "description": "__MSG_appDesc__",
     "default_locale": "en",
     "options_page": "options.html",

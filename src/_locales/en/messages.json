@@ -16,6 +16,9 @@
     "newTabLabel": {
         "message": "Open a page in a new tab"
     },
+    "navigationTitle": {
+        "message": "How to open the destination page"
+    },
     "save": {
         "message": "Save"
     },
@@ -28,16 +31,59 @@
     "languageUnknown": {
         "message": "Language of the URL is not specified in option settings or unknown."
     },
-    "openInNewTab": {
-        "message": "Language of the URL is _0_. Open in new tab for _1_."
-    },
     "openInCurrentTab": {
-        "message": "Language of the URL is _0_. Junmp to _1_."
+        "message": "Language of the URL is $langFrom$. Jump to $langTo$.",
+        "placeholders": {
+            "langFrom": {
+                "content": "$1",
+                "example": "en-us"
+            },
+            "langTo": {
+                "content": "$2",
+                "example": "ja-jp"
+            }
+        }
+    },
+    "localePairTitle": {
+        "message": "Two languages (locales) to switch between"
+    },
+    "localePairDescription": {
+        "message": "You can jump between pages in the two selected languages in either direction."
     },
     "localeFromLabel": {
-        "message": "Language (locale) of page jumped from"
+        "message": "Language (locale) 1"
+    },
+    "tabUnavailable": {
+        "message": "The current tab URL is unavailable."
+    },
+    "tabReadFailed": {
+        "message": "Could not read the current tab. Please try again."
+    },
+    "invalidUrl": {
+        "message": "The current tab does not have a valid URL."
+    },
+    "unsupportedProtocol": {
+        "message": "Only HTTP and HTTPS pages are supported."
+    },
+    "invalidSettings": {
+        "message": "Choose two different supported locales in the extension options, then save."
+    },
+    "settingsLoadFailed": {
+        "message": "Could not load or migrate settings. Please reopen this page and try again."
+    },
+    "settingsSaveFailed": {
+        "message": "Could not complete saving settings. Please try again."
+    },
+    "navigationFailed": {
+        "message": "Could not open the destination page. Please try again."
+    },
+    "openedInNewTab": {
+        "message": "Opened the destination page in a new tab."
+    },
+    "savingOptions": {
+        "message": "Saving settings..."
     },
     "localeLabel": {
-        "message": "Language (locale) of page jumped to"
+        "message": "Language (locale) 2"
     }
 }

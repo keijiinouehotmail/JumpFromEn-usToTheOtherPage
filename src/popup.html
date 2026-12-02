@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html>
 
 <head>
@@ -12,18 +12,16 @@
     }
 
     #status {
-      white-space: pre;
-      text-overflow: ellipsis;
-      overflow: hidden;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
       text-align: center;
     }
   </style>
-  <script src="popup.js"></script>
+  <script type="module" src="popup.js"></script>
 </head>
 
 <body>
-  <div id="status"></div>
-  <img id="image-result" hidden>
+  <div id="status" role="status" aria-live="polite"></div>
 </body>
 
 </html>
