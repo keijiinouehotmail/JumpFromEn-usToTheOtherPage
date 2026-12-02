@@ -16,6 +16,9 @@
     "newTabLabel": {
         "message": "新しいタブでジャンプ先のページを開く"
     },
+    "navigationTitle": {
+        "message": "ジャンプ先の開き方"
+    },
     "save": {
         "message": "保存"
     },
@@ -28,16 +31,59 @@
     "languageUnknown": {
         "message": "URL の言語はオプションで設定されていない言語、あるいは不明です。"
     },
-    "openInNewTab": {
-        "message": "URL の言語は _0_ です。_1_ の新規タブを表示します。"
-    },
     "openInCurrentTab": {
-        "message": "URL の言語は _0_ です。_1_ にジャンプします。"
+        "message": "URL の言語は $langFrom$ です。$langTo$ にジャンプします。",
+        "placeholders": {
+            "langFrom": {
+                "content": "$1",
+                "example": "en-us"
+            },
+            "langTo": {
+                "content": "$2",
+                "example": "ja-jp"
+            }
+        }
+    },
+    "localePairTitle": {
+        "message": "切り替える2つの言語（ロケール）"
+    },
+    "localePairDescription": {
+        "message": "選択した2つの言語のページ間を、双方向にジャンプできます。"
     },
     "localeFromLabel": {
-        "message": "ジャンプする元のページの言語（ロケール）"
+        "message": "言語（ロケール）1"
+    },
+    "tabUnavailable": {
+        "message": "現在のタブの URL を取得できません。"
+    },
+    "tabReadFailed": {
+        "message": "現在のタブの読み取りに失敗しました。もう一度お試しください。"
+    },
+    "invalidUrl": {
+        "message": "現在のタブの URL が正しくありません。"
+    },
+    "unsupportedProtocol": {
+        "message": "HTTP または HTTPS のページでのみ利用できます。"
+    },
+    "invalidSettings": {
+        "message": "拡張機能のオプションで、対応する異なる2つのロケールを選んで保存してください。"
+    },
+    "settingsLoadFailed": {
+        "message": "設定の読み込みまたは移行に失敗しました。画面を開き直してお試しください。"
+    },
+    "settingsSaveFailed": {
+        "message": "設定の保存を完了できませんでした。もう一度お試しください。"
+    },
+    "navigationFailed": {
+        "message": "ジャンプ先のページを開けませんでした。もう一度お試しください。"
+    },
+    "openedInNewTab": {
+        "message": "新しいタブでジャンプ先のページを開きました。"
+    },
+    "savingOptions": {
+        "message": "設定を保存しています..."
     },
     "localeLabel": {
-        "message": "ジャンプする先のページの言語（ロケール）"
+        "message": "言語（ロケール）2"
     }
 }

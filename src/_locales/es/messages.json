@@ -1,0 +1,89 @@
+{
+    "appName": {
+        "message": "Salte rápidamente de la página en-us a la página es-es",
+        "description": "Salte rápidamente de la página en-us a la página es-es"
+    },
+    "appDesc": {
+        "message": "Salte rápidamente de la página en-us a la página es-es basado en la URL.",
+        "description": "Salte rápidamente de la página en-us a la página es-es basado en la URL."
+    },
+    "defaultTitle": {
+        "message": "Inglés <-> español u otras páginas"
+    },
+    "popupTitle": {
+        "message": "Inglés <-> Español o más Saltar a la página"
+    },
+    "newTabLabel": {
+        "message": "Abrir una página en una nueva pestaña"
+    },
+    "navigationTitle": {
+        "message": "Cómo abrir la página de destino"
+    },
+    "save": {
+        "message": "Guardar"
+    },
+    "optionSaved": {
+        "message": "Opción fue guardado."
+    },
+    "optionsTitle": {
+        "message": "Opciones de extensión"
+    },
+    "languageUnknown": {
+        "message": "Idioma de la URL no está especificado en la configuración de opciones o desconocido."
+    },
+    "openInCurrentTab": {
+        "message": "Idioma de la URL es $langFrom$. Saltar a $langTo$.",
+        "placeholders": {
+            "langFrom": {
+                "content": "$1",
+                "example": "en-us"
+            },
+            "langTo": {
+                "content": "$2",
+                "example": "ja-jp"
+            }
+        }
+    },
+    "localePairTitle": {
+        "message": "Dos idiomas (configuraciones regionales) para alternar"
+    },
+    "localePairDescription": {
+        "message": "Puede saltar entre páginas en los dos idiomas seleccionados en ambas direcciones."
+    },
+    "localeFromLabel": {
+        "message": "Idioma (configuración regional) 1"
+    },
+    "tabUnavailable": {
+        "message": "La URL de la pestaña actual no está disponible."
+    },
+    "tabReadFailed": {
+        "message": "No se pudo leer la pestaña actual. Inténtelo de nuevo."
+    },
+    "invalidUrl": {
+        "message": "La pestaña actual no tiene una URL válida."
+    },
+    "unsupportedProtocol": {
+        "message": "Solo se admiten páginas HTTP y HTTPS."
+    },
+    "invalidSettings": {
+        "message": "Seleccione dos configuraciones regionales compatibles y diferentes en las opciones y guarde."
+    },
+    "settingsLoadFailed": {
+        "message": "No se pudo cargar o migrar la configuración. Vuelva a abrir esta página e inténtelo de nuevo."
+    },
+    "settingsSaveFailed": {
+        "message": "No se pudo completar el guardado. Inténtelo de nuevo."
+    },
+    "navigationFailed": {
+        "message": "No se pudo abrir la página de destino. Inténtelo de nuevo."
+    },
+    "openedInNewTab": {
+        "message": "Se abrió la página de destino en una pestaña nueva."
+    },
+    "savingOptions": {
+        "message": "Guardando la configuración..."
+    },
+    "localeLabel": {
+        "message": "Idioma (configuración regional) 2"
+    }
+}

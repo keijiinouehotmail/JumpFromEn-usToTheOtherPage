@@ -1,55 +1,90 @@
-function save_options() {
-    var newTab = document.getElementById('newTabInput').checked;
-    var localeFromSelect = document.getElementById('localeFromSelect');
-    var localeFrom = localeFromSelect.options[localeFromSelect.selectedIndex].value;
-    var localeSelect = document.getElementById('localeSelect');
-    var locale = localeSelect.options[localeSelect.selectedIndex].value;
+import { localizePage, showStatus } from "./i18n.js";
+import { getDefaultSettings, LOCALES } from "./locales.js";
+import { InvalidSettingsError, loadSettings, saveSettings } from "./settings.js";
 
-    chrome.storage.sync.set({
-        newTab: newTab,
-        localeFrom: localeFrom,
-        locale: locale
-    }, function () {
-        var status = document.getElementById('status');
-        status.textContent = chrome.i18n.getMessage("optionSaved");
-        setTimeout(function () {
-            status.textContent = '';
-        }, 1000);
-    });
+let statusTimeout;
+let savedSettings;
+let canSave = false;
+let saving = false;
+
+function readSettings() {
+  return {
+    newTab: document.getElementById("newTabInput").checked,
+    localeFrom: document.getElementById("localeFromSelect").value,
+    localeTo: document.getElementById("localeSelect").value,
+  };
 }
 
-function restore_options() {
-    chrome.storage.sync.get({
-        newTab: false,
-        localeFrom: 'en-us',
-        locale: 'ja-jp'
-    }, function (items) {
-        document.getElementById('newTabInput').checked = items.newTab;
-
-        var localeFromSelect = document.getElementById('localeFromSelect');
-        for (var i =0; i < localeFromSelect.options.length; i++){
-            if (items.localeFrom == localeFromSelect.options[i].value){
-                localeFromSelect.selectedIndex = i;
-                break;
-            }
-        }
-
-        var localeSelect = document.getElementById('localeSelect');
-        for (var i =0; i < localeSelect.options.length; i++){
-            if (items.locale == localeSelect.options[i].value){
-                localeSelect.selectedIndex = i;
-                break;
-            }
-        }
-    });
+function updateSaveButton() {
+  const settings = readSettings();
+  document.getElementById("save").disabled = !canSave || saving
+    || (settings.newTab === savedSettings.newTab
+      && settings.localeFrom === savedSettings.localeFrom
+      && settings.localeTo === savedSettings.localeTo);
 }
 
-document.addEventListener('DOMContentLoaded', restore_options);
-document.getElementById('save').addEventListener('click', save_options);
+function applySettings(settings) {
+  document.getElementById("newTabInput").checked = settings.newTab;
+  document.getElementById("localeFromSelect").value = settings.localeFrom;
+  document.getElementById("localeSelect").value = settings.localeTo;
+}
 
-/// i18n
-document.getElementById('newTabLabel').innerText = chrome.i18n.getMessage("newTabLabel");
-document.getElementById('localeFromLabel').innerText = chrome.i18n.getMessage("localeFromLabel");
-document.getElementById('localeLabel').innerText = chrome.i18n.getMessage("localeLabel");
-document.getElementById('save').innerText = chrome.i18n.getMessage("save");
-document.title = chrome.i18n.getMessage("optionsTitle");
+async function saveOptions(event) {
+  event.preventDefault();
+  updateSaveButton();
+  if (document.getElementById("save").disabled) {
+    return;
+  }
+  clearTimeout(statusTimeout);
+  const settings = readSettings();
+  saving = true;
+  updateSaveButton();
+  showStatus("savingOptions");
+  try {
+    await saveSettings(settings);
+    savedSettings = settings;
+    showStatus("optionSaved");
+    statusTimeout = setTimeout(() => {
+      document.getElementById("status").textContent = "";
+    }, 1500);
+  } catch (error) {
+    console.error(error);
+    showStatus(error instanceof InvalidSettingsError ? "invalidSettings" : "settingsSaveFailed");
+  } finally {
+    saving = false;
+    updateSaveButton();
+  }
+}
+
+export async function initializeOptions() {
+  localizePage("optionsTitle");
+  const fromSelect = document.getElementById("localeFromSelect");
+  const toSelect = document.getElementById("localeSelect");
+  const codeWidth = Math.max(...LOCALES.map((locale) => locale.length));
+  for (const locale of LOCALES) {
+    const name = new Intl.DisplayNames([locale], { type: "language" }).of(locale);
+    // Preserve column spacing in native options and isolate right-to-left names.
+    const label = `${locale.padEnd(codeWidth, "\u00a0")} — \u2068${name}\u2069`;
+    fromSelect.add(new Option(label, locale));
+    toSelect.add(new Option(label, locale));
+  }
+  applySettings(getDefaultSettings(chrome.i18n.getUILanguage()));
+  savedSettings = readSettings();
+  try {
+    savedSettings = await loadSettings();
+    applySettings(savedSettings);
+    canSave = true;
+  } catch (error) {
+    console.error(error);
+    showStatus(error instanceof InvalidSettingsError ? "invalidSettings" : "settingsLoadFailed");
+    // Invalid settings can be replaced; an unreadable store must not be overwritten.
+    canSave = error instanceof InvalidSettingsError;
+  }
+  updateSaveButton();
+  const form = document.getElementById("optionsForm");
+  form.addEventListener("input", updateSaveButton);
+  form.addEventListener("change", updateSaveButton);
+  form.addEventListener("submit", saveOptions);
+}
+
+document.addEventListener("DOMContentLoaded", initializeOptions);

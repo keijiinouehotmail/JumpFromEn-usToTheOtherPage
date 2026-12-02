@@ -5,10 +5,107 @@ This is a repository for source code of the Chrome extension "Jump from en-us to
 - Chrome Web Store  
     [https://chromewebstore.google.com/detail/jump-from-en-us-to-the-ot/ahpbgefcefglpdficedlffmalcdcekic](https://chromewebstore.google.com/detail/jump-from-en-us-to-the-ot/ahpbgefcefglpdficedlffmalcdcekic)
 
+## Development
+
+Requires Node.js 22.13 or later and Chrome 109 or later. No additional browser
+permissions are required. From this directory:
+
+```powershell
+npm ci
+npm run check
+```
+
+`npm run check` runs ESLint, Node's built-in regression tests, and the ZIP build.
+Individual commands are `npm run lint`, `npm test`, and `npm run build`.
+The build produces `dist/JumpFromEn-usToTheOtherPage_v<version>.zip`.
+The repository's GitHub Actions workflow runs the same checks on pushes and pull
+requests and uploads the ZIP. CI definitions live in the repository's
+`.github/workflows` directory; copy that workflow too when maintaining another
+repository from this extension directory.
+
+### Structure
+
+- `src/url-converter.js`: browser-independent, bidirectional URL conversion.
+- `src/settings.js`: shared validation, persistence, and legacy setting migration.
+- `src/locales.js`: the single list of supported locales and shared defaults.
+- `src/i18n.js`: localized page titles, labels, and status messages.
+- `src/popup.js` / `src/options.js`: Chrome API and UI integration.
+- `test/`: URL, migration, persistence failure, and UI integration regressions.
+
+### Conversion and settings behavior
+
+HTTP and HTTPS URLs support locale path segments (`/en-us/`, `/en/`, including
+the final segment), exact `hl` query values in any position, and filename
+suffixes (`_en.html`, `_en.htm`). Both directions are supported. Path segments
+take precedence over query parameters, which take precedence over filename
+suffixes. Regional matches take precedence over language-only matches.
+Only one rule is applied per invocation; all duplicate matching `hl` values
+are updated together. Different regions of the same language can be switched
+only when the URL contains a regional locale.
+
+Matching ignores locale case. Replacement uses the supported locale spelling,
+while unrelated path text, query parameters, encoding, and fragments retain
+their original spelling. Locale-like strings inside unrelated query values
+or fragments are not treated as paths. Missing pages are not checked over the
+network; URL conversion does not guarantee that the translated page exists.
+
+Settings use `newTab`, `localeFrom`, and `localeTo`. The old `locale` destination
+is migrated to `localeTo` before the old key is removed. An existing `localeTo`
+takes precedence. Migration or persistence failures are reported, not shown as
+successful saves.
+
+Both pages share browser-language defaults: case-insensitive exact locale match,
+then language match, then Japanese. If the destination would equal the default
+source `en-us`, Japanese is used instead. Invalid stored settings are reported;
+the options page allows replacing them with two different supported locales.
+Read failures disable saving to avoid accidentally overwriting unread settings.
+
+Both locale selectors use a monospaced, padded code column to align native
+language names, including locales with longer script and region codes.
+The options page labels them as language (locale) 1 and 2, with a heading and
+description explaining that switching works in both directions.
+The destination-opening and locale-pair settings are separate groups with
+equal-level headings. One Save button applies both groups. The save-success
+message clears after 1.5 seconds; saving and error messages remain visible.
+Save is disabled until settings differ from the loaded or last successfully
+saved values, and while saving. Reverting changes disables Save again.
+
+### Manual browser verification
+
+1. Open `chrome://extensions`, enable Developer mode, and load `src` as an
+   unpacked extension (or reload an already loaded copy).
+2. Select English and Spanish as the two languages in Options, save, reopen Options, and confirm the
+   selection persists. Try identical locales and verify the validation message.
+   Open both locale lists and check that native language names align for short
+   codes (such as `en-us`) and long codes (such as `bs-cyrl-ba`).
+   Confirm both settings groups have equal-level headings and the save-success
+   message disappears after 1.5 seconds without shifting the layout.
+   Check that Save is disabled initially and after saving, enabled by changes,
+   and disabled again when changes are reverted.
+3. On a suitable HTTP/HTTPS page, verify forward and reverse path conversion,
+   `?x=1&hl=en`, and `_en.html?x=AbC#SectionA`. Confirm unrelated case is preserved.
+4. Repeat with the new-tab option on and off. Open the popup on
+   `chrome://extensions` and confirm it explains that the protocol is unsupported.
+5. To test migration, run the following in the extension options page DevTools,
+   reload Options, and confirm Spanish is selected and `localeTo` was persisted:
+
+   ```js
+   await chrome.storage.sync.remove("localeTo");
+   await chrome.storage.sync.set({ localeFrom: "en-us", locale: "es-es" });
+   ```
+
+Automated UI tests mock Chrome APIs; this manual check covers actual extension
+permissions and browser lifecycle behavior.
+
 ## Release history
 
+- v2.4.8
+  - Fixed destination language settings not being applied; existing settings are migrated automatically.
+  - Preserved unrelated URL casing, encoding, parameters, and fragments when switching languages.
+  - Added support for trailing locale path segments and `hl` parameters in any position, and fixed unintended conversion of non-locale text.
+  - Improved settings display and validation, and added error messages for settings and page-switching failures.
 - v2.4.7
-  - Support for URLs like `https://www.example.com/sub1/43_ja.html`
+  -Support for URLs like https://www.example.com/sub1/43_ja.html
 - v2.4.6
   - Support for Spanish ('es-es')
 - v2.4.5
