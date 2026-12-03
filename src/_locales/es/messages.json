@@ -66,7 +66,7 @@
         "message": "Solo se admiten páginas HTTP y HTTPS."
     },
     "invalidSettings": {
-        "message": "Seleccione configuraciones regionales compatibles en las opciones. Los dos idiomas de cambio deben ser diferentes."
+        "message": "Seleccione configuraciones regionales compatibles en las opciones. Las dos selecciones deben ser diferentes, pero pueden usar el mismo idioma con distintas regiones."
     },
     "settingsLoadFailed": {
         "message": "No se pudo cargar o migrar la configuración. Vuelva a abrir esta página e inténtelo de nuevo."

@@ -128,6 +128,8 @@ permissions and browser lifecycle behavior.
 
 ## Release history
 
+- v2.5.4 (prepared; not yet released)
+  - Use consistent French wording for the fallback locale.
 - v2.5.3 (prepared; not yet released)
   - Restore one-click switching and move the fallback action to the extension's context menu.
   - Explain the fallback locale in Options.
@@ -135,7 +137,7 @@ permissions and browser lifecycle behavior.
   - Add manual locale switching and a configurable fallback locale without page-existence checks.
 - v2.5.1 (prepared; not yet released)
   - Persist the initially inferred locale pair and improve representative locale selection.
-- v2.5.0 (prepared; not yet released)
+- v2.5.0
   - Added Simplified Chinese, Traditional Chinese, Brazilian Portuguese, European Portuguese, and French interface localizations.
 - v2.4.8
   - Fixed destination language settings not being applied; existing settings are migrated automatically.

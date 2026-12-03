@@ -66,7 +66,7 @@
     "message": "僅支援 HTTP 和 HTTPS 網頁。"
   },
   "invalidSettings": {
-    "message": "請在選項中選擇支援的地區設定。要切換的兩種語言必須不同。"
+    "message": "請在選項中選擇支援的地區設定。兩項選擇必須不同，但可以選擇相同語言的不同地區。"
   },
   "settingsLoadFailed": {
     "message": "無法載入或移轉設定。請重新開啟此頁面後再試一次。"
