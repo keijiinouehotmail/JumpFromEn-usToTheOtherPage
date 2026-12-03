@@ -66,7 +66,7 @@
         "message": "Only HTTP and HTTPS pages are supported."
     },
     "invalidSettings": {
-        "message": "Choose supported locales in the extension options. The two switch languages must be different."
+        "message": "Choose supported locales in the extension options. The two selections must be different, but they can use the same language with different regions."
     },
     "settingsLoadFailed": {
         "message": "Could not load or migrate settings. Please reopen this page and try again."

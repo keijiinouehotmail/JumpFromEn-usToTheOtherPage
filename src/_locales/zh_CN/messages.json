@@ -66,7 +66,7 @@
     "message": "仅支持 HTTP 和 HTTPS 页面。"
   },
   "invalidSettings": {
-    "message": "请在选项中选择受支持的区域设置。要切换的两种语言必须不同。"
+    "message": "请在选项中选择受支持的区域设置。两项选择必须不同，但可以选择相同语言的不同地区。"
   },
   "settingsLoadFailed": {
     "message": "无法加载或迁移设置。请重新打开此页面后重试。"
